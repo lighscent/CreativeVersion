@@ -16,6 +16,8 @@ class ServerDetailsTest {
 	void resolvesProtocolNumberFirst() {
 		assertEquals("1.20", ServerDetails.resolve("{\"specVersion\":1,\"version\":763,\"versionName\":\"1.20.1\"}"));
 		assertEquals("1.20.2", ServerDetails.resolve("{\"specVersion\":1,\"version\":764,\"versionName\":\"weird\"}"));
+		assertEquals("26.4", ServerDetails.resolve("{\"specVersion\":1,\"version\":778,\"versionName\":\"weird\"}"));
+		assertEquals("26.4.1", ServerDetails.resolve("{\"specVersion\":1,\"version\":779,\"versionName\":\"weird\"}"));
 	}
 
 	@Test

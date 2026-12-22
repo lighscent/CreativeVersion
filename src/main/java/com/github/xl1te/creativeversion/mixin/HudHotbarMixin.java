@@ -14,8 +14,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "net.minecraft.client.gui.Hud")
 public class HudHotbarMixin {
-	@Inject(method = "extractSlot", at = @At("TAIL"))
+	@Inject(method = "extractSlot(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/client/DeltaTracker;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;I)V", at = @At("TAIL"), require = 0)
 	private void creativeversion$markHotbar(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker delta, Player player, ItemStack stack, int seed, CallbackInfo ci) {
+		mark(graphics, x, y, stack);
+	}
+
+	@Inject(method = "extractSlot(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;I)V", at = @At("TAIL"), require = 0)
+	private void creativeversion$markHotbar264(GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack stack, int seed, CallbackInfo ci) {
+		mark(graphics, x, y, stack);
+	}
+
+	private void mark(GuiGraphicsExtractor graphics, int x, int y, ItemStack stack) {
 		if (!CreativeVersionClient.isUnavailable(stack)) {
 			return;
 		}

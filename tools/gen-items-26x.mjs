@@ -17,7 +17,7 @@ function itemIds(mcVersion) {
 }
 
 const data = JSON.parse(readFileSync(OUT, "utf8"));
-const chain = ["26.1.2", "26.2", "26.3"];
+const chain = ["26.1.2", "26.2", "26.3", "26.4", "26.4.1"];
 let known = new Set(Object.keys(data.since));
 for (const label of chain) {
 	let ids;

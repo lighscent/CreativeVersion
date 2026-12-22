@@ -2,7 +2,6 @@ package com.github.xl1te.creativeversion;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -28,10 +27,13 @@ public class CreativeVersionClient implements ClientModInitializer {
 		PayloadTypeRegistry.clientboundPlay().register(ViaChannels.SERVER, ViaChannels.SERVER_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ViaChannels.PROXY, ViaChannels.PROXY_CODEC);
 		ClientPlayNetworking.registerGlobalReceiver(ViaChannels.SERVER,
-				(payload, context) -> context.client().execute(() -> onDetails(payload.json(), true, context.client())));
+				(payload, context) -> context.client()
+						.execute(() -> onDetails(payload.json(), true, context.client())));
 		ClientPlayNetworking.registerGlobalReceiver(ViaChannels.PROXY,
-				(payload, context) -> context.client().execute(() -> onDetails(payload.json(), false, context.client())));
-		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> onJoin(handler.getServerData() != null ? handler.getServerData() : client.getCurrentServer(), client));
+				(payload, context) -> context.client()
+						.execute(() -> onDetails(payload.json(), false, context.client())));
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> onJoin(
+				handler.getServerData() != null ? handler.getServerData() : client.getCurrentServer(), client));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			backend = null;
 			backendOrigin = null;
@@ -39,7 +41,8 @@ public class CreativeVersionClient implements ClientModInitializer {
 		});
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			if (isUnavailable(stack)) {
-				lines.add(Component.translatable("creativeversion.tooltip.absent", backend).withStyle(ChatFormatting.RED));
+				lines.add(Component.translatable("creativeversion.tooltip.absent", backend)
+						.withStyle(ChatFormatting.RED));
 			}
 		});
 	}
@@ -114,5 +117,3 @@ public class CreativeVersionClient implements ClientModInitializer {
 		return !stack.isEmpty() && unavailable.contains(stack.getItem());
 	}
 }
-
-

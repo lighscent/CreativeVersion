@@ -5,7 +5,8 @@
 	"client": [
 		"AbstractContainerScreenMixin",
 		"GuiHotbarMixin",
-		"HudHotbarMixin"
+		"HudHotbarMixin",
+		"SlotWidgetMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

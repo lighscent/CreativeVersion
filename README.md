@@ -21,7 +21,7 @@ Purely visual: nothing is changed, nothing is sent to the server.
    |---|---|
    | 1.21.10 | `creativeversion-1.21.10-1.0.0.jar` |
    | 1.21.11 | `creativeversion-1.21.11-1.0.0.jar` |
-   | 26.1 → 26.3 | `creativeversion-26.x-1.0.0.jar` |
+   | 26.1 → 26.4.1 | `creativeversion-26.x-1.0.0.jar` |
 3. Drop it in `mods/` and launch the game.
 
 ## How it works
