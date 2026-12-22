@@ -32,7 +32,9 @@ jobs:
           fi
       - name: Build all jars
         if: steps.check.outputs.exists == 'false'
-        run: ./gradlew build
+        run: |
+          chmod +x gradlew
+          ./gradlew build
       - name: Publish release
         if: steps.check.outputs.exists == 'false'
         env:
